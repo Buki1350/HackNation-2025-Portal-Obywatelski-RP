@@ -1,0 +1,48 @@
+{
+  "name": "ZmianaPrawna",
+  "type": "object",
+  "properties": {
+    "tytul_aktu": {
+      "type": "string",
+      "description": "Tytu\u0142 aktu prawnego"
+    },
+    "data_zmiany": {
+      "type": "string",
+      "format": "date",
+      "description": "Data wej\u015bcia w \u017cycie zmiany"
+    },
+    "opis_zmiany": {
+      "type": "string",
+      "description": "Opis wprowadzonej zmiany"
+    },
+    "stara_tresc": {
+      "type": "string",
+      "description": "Poprzednia tre\u015b\u0107 przepisu"
+    },
+    "nowa_tresc": {
+      "type": "string",
+      "description": "Nowa tre\u015b\u0107 przepisu"
+    },
+    "artykul": {
+      "type": "string",
+      "description": "Numer artyku\u0142u/paragrafu"
+    },
+    "kategoria": {
+      "type": "string",
+      "enum": [
+        "prawo_cywilne",
+        "prawo_karne",
+        "prawo_pracy",
+        "prawo_administracyjne",
+        "prawo_podatkowe",
+        "inne"
+      ],
+      "description": "Kategoria prawa"
+    },
+    "dziennik_ustaw": {
+      "type": "string",
+      "description": "Pozycja w Dzienniku Ustaw"
+    }
+  },
+  "required": ["tytul_aktu", "data_zmiany", "opis_zmiany"]
+}

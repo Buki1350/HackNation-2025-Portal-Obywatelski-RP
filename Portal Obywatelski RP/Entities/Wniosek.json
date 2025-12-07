@@ -1,0 +1,96 @@
+{
+  "name": "Wniosek",
+  "type": "object",
+  "properties": {
+    "imie_nazwisko": {
+      "type": "string",
+      "description": "Imi\u0119 i nazwisko osoby zg\u0142aszaj\u0105cej"
+    },
+    "adres": {
+      "type": "string",
+      "description": "Adres zamieszkania"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Adres e-mail"
+    },
+    "dane_kontaktowe": {
+      "type": "string",
+      "description": "Dodatkowe dane kontaktowe"
+    },
+    "typ_zgloszenia": {
+      "type": "string",
+      "enum": ["skarga", "wniosek", "petycja", "zapytanie"],
+      "description": "Typ zg\u0142oszenia"
+    },
+    "temat": {
+      "type": "string",
+      "description": "Temat zg\u0142oszenia"
+    },
+    "tresc": {
+      "type": "string",
+      "description": "Tre\u015b\u0107 zg\u0142oszenia"
+    },
+    "uwagi": {
+      "type": "string",
+      "description": "Dodatkowe uwagi"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "nowy",
+        "w_trakcie_weryfikacji",
+        "przyjety",
+        "w_realizacji",
+        "zakonczony",
+        "odrzucony"
+      ],
+      "default": "nowy",
+      "description": "Status wniosku"
+    },
+    "etap_dni_pozostalo": {
+      "type": "number",
+      "description": "Dni do przej\u015bcia w kolejny etap"
+    },
+    "wynik_weryfikacji_ai": {
+      "type": "object",
+      "description": "Wynik weryfikacji AI"
+    },
+    "wiadomosci": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "autor": {
+            "type": "string"
+          },
+          "tresc": {
+            "type": "string"
+          },
+          "data": {
+            "type": "string"
+          },
+          "typ": {
+            "type": "string",
+            "enum": ["uzytkownik", "urzednik"]
+          }
+        }
+      },
+      "description": "Historia komunikacji"
+    },
+    "zgoda_rodo": {
+      "type": "boolean",
+      "description": "Zgoda na przetwarzanie danych osobowych"
+    }
+  },
+  "required": [
+    "imie_nazwisko",
+    "adres",
+    "email",
+    "typ_zgloszenia",
+    "temat",
+    "tresc",
+    "zgoda_rodo"
+  ]
+}

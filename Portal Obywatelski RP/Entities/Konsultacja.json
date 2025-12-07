@@ -1,0 +1,47 @@
+{
+  "name": "Konsultacja",
+  "type": "object",
+  "properties": {
+    "data": {
+      "type": "string",
+      "format": "date",
+      "description": "Data konsultacji"
+    },
+    "godzina_start": {
+      "type": "string",
+      "description": "Godzina rozpocz\u0119cia (HH:MM)"
+    },
+    "godzina_koniec": {
+      "type": "string",
+      "description": "Godzina zako\u0144czenia (HH:MM)"
+    },
+    "temat": {
+      "type": "string",
+      "description": "Temat konsultacji"
+    },
+    "opis": {
+      "type": "string",
+      "description": "Szczeg\u00f3\u0142owy opis sprawy"
+    },
+    "numer_telefonu": {
+      "type": "string",
+      "description": "Numer telefonu do kontaktu"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["zarezerwowana", "potwierdzona", "zrealizowana", "anulowana"],
+      "default": "zarezerwowana"
+    },
+    "konsultant": {
+      "type": "string",
+      "description": "Przypisany konsultant"
+    }
+  },
+  "required": [
+    "data",
+    "godzina_start",
+    "godzina_koniec",
+    "temat",
+    "numer_telefonu"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "name": "Ustawa",
+  "type": "object",
+  "properties": {
+    "tytul": {
+      "type": "string",
+      "description": "Tytu\u0142 ustawy"
+    },
+    "numer_druku": {
+      "type": "string",
+      "description": "Numer druku sejmowego"
+    },
+    "opis": {
+      "type": "string",
+      "description": "Kr\u00f3tki opis ustawy"
+    },
+    "etap": {
+      "type": "string",
+      "enum": [
+        "sejm_pierwsze_czytanie",
+        "sejm_komisje",
+        "sejm_drugie_czytanie",
+        "sejm_trzecie_czytanie",
+        "senat",
+        "prezydent",
+        "opublikowana",
+        "odrzucona"
+      ],
+      "description": "Aktualny etap procesu legislacyjnego"
+    },
+    "data_wplywu": {
+      "type": "string",
+      "format": "date",
+      "description": "Data wp\u0142ywu do Sejmu"
+    },
+    "termin_etapu": {
+      "type": "string",
+      "format": "date",
+      "description": "Termin zako\u0144czenia aktualnego etapu"
+    },
+    "wnioskodawca": {
+      "type": "string",
+      "description": "Wnioskodawca projektu"
+    },
+    "link_do_druku": {
+      "type": "string",
+      "description": "Link do pe\u0142nego tekstu"
+    }
+  },
+  "required": ["tytul", "etap"]
+}
